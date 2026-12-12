@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The index one has an empty prime factorization and count zero, making its summand negative one.",
+      "clause": "prime-factor-count",
+      "conclusion": "The second sign factor raises negative one to the multiplicity count and gives the required parity sign of that count.",
+      "definitions": "ArithmeticFunction.cardFactors counts the prime factors with multiplicity, so a repeated prime contributes each of its copies.",
+      "dependencies": "The factor count comes from Mathlib arithmetic functions and the exponents of the real sign factors are natural numbers.",
+      "hypotheses": "The interval in the target starts at one and therefore uses the factor-count definition on positive integers.",
+      "nonvacuity": "At the permitted cutoff three hundred and twenty-five, the interval includes one and the count has a concrete value there.",
+      "quantifiers": "The count is used at each positive integer index in the finite sum for every eligible real cutoff.",
+      "scope_and_credit": "The multiplicity convention is in Sun’s abstract and supplies the uppercase Omega in the display defining his parity-weighted sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An integral cutoff includes that integer as its last index. A cutoff strictly between two consecutive integers includes the lower integer as its last index.",
+      "clause": "sum-and-parity-sign",
+      "conclusion": "The finite sum equals the excess of indices that agree in parity with their factor count over indices that differ in parity.",
+      "definitions": "The difference and the sum of the two exponents agree modulo two. The product of the two real sign powers gives the sign of Sun’s difference exponent.",
+      "dependencies": "Mathlib provides the inclusive natural interval, the real-to-natural floor, the finite sum and the natural powers of real negative one.",
+      "hypotheses": "On the stated positive real domain, a natural number index is at most the cutoff exactly when it is at most its natural floor.",
+      "nonvacuity": "The interval is nonempty for every allowed cutoff because its last index is at least three hundred and twenty-five.",
+      "quantifiers": "For each eligible real cutoff, the sum visits every positive integer up to that cutoff exactly once.",
+      "scope_and_credit": "The sum is Sun’s display in part one of Hypothesis One dot One. Part two separately introduces a reciprocal-weighted sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint three hundred and twenty-five qualifies. On the following unit interval, the index set stays fixed and the square root varies with the real cutoff.",
+      "clause": "real-cutoff-and-threshold",
+      "conclusion": "The strict square-root lower bound is required for every cutoff satisfying the antecedent, including nonintegral cutoffs.",
+      "definitions": "The real variable serves as the cutoff in the definition of the parity-weighted sum and as the input to the square root.",
+      "dependencies": "The target uses Mathlib real numbers, their order and the inclusion of the numeral three hundred and twenty-five in the reals.",
+      "hypotheses": "The inclusive threshold is three hundred and twenty-five, and Lean expresses it as the antecedent of the implication.",
+      "nonvacuity": "Three hundred and twenty-five satisfies the threshold by equality, and three hundred and twenty-five and a half also satisfies it.",
+      "quantifiers": "Lean universally quantifies over real cutoffs exactly as required by the all-cutoffs assertion in the source.",
+      "scope_and_credit": "The explicit all-cutoffs range is the first inequality in the sentence beginning Moreover on page seven of Sun’s preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality is strict at the initial endpoint and throughout the domain. The natural floor changes the sum endpoint while the square root receives the real cutoff.",
+      "clause": "strict-square-root-lower-bound",
+      "conclusion": "Writing the square root strictly below the sum is the same inequality as writing the sum strictly above the square root.",
+      "definitions": "The comparison uses the square root of the original real cutoff and the sum of the parity signs over the inclusive index interval.",
+      "dependencies": "The conclusion uses Mathlib’s real square root together with the finite real sum defined inline in the frozen target.",
+      "hypotheses": "The sole premise on the cutoff is the inclusive real threshold three hundred and twenty-five.",
+      "nonvacuity": "The comparison applies to a nonempty interval of real cutoffs and compares two well-defined real values at the initial endpoint.",
+      "quantifiers": "The strict comparison is required at every real cutoff in the stated domain and gives one proposition under the universal binder.",
+      "scope_and_credit": "Sun states this strict lower bound as its own assertion. The adjacent strict upper bound and the preceding positivity assertion have their own thresholds and conclusions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a56ec286270ec64c4e4b7164a2fa60a5144fada3e59590a4022b58024a3dd386",
+  "repository": "lean4human/L4H-20261212-030916-E3CE-ParityWeightedLiouvilleSumExceedsSquareRoot",
+  "reviewer_operation": "site-review-uVoQJkPuZe9zDx4ZkjelGQSV6hcLUXfrFd9-VLOBmS0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Sun’s abstract defines the multiplicity count and the first display of Hypothesis One dot One defines the parity-weighted sum. The following Moreover sentence expressly states the strict square-root lower bound with the inclusive threshold for all cutoffs. The floor in Lean restricts the indices and the square root still uses the real cutoff. The other assertions in the hypothesis have their own ranges and conclusions. Remark One dot Five supplies finite numerical evidence, and Theorem One dot Five supplies sublinear growth and a conditional implication from positivity.",
+  "source_digest": "597de500fd9dde6447e0967fbc16ebaddc374a077befa1505e15b28a7f92a86c",
+  "target_id": "proposition"
+}
