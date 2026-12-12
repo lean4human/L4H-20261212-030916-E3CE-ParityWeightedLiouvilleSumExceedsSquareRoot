@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, let $\\Omega(n)$ count its prime factors with multiplicity, with $\\Omega(1)=0$.",
+      "id": "prime-factor-count",
+      "lean_fragment": "        (fun n => (-1 : ℝ) ^ n * (-1 : ℝ) ^ (ArithmeticFunction.cardFactors n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S(x)=\\sum_{1\\le n\\le x}(-1)^{n-\\Omega(n)}.",
+      "id": "sum-and-parity-sign",
+      "lean_fragment": "      Finset.sum (Finset.Icc (1 : ℕ) (Nat.floor x))\n        (fun n => (-1 : ℝ) ^ n * (-1 : ℝ) ^ (ArithmeticFunction.cardFactors n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Sun's conjecture asserts that for every real $x\\ge 325$,",
+      "id": "real-cutoff-and-threshold",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ x : ℝ, (325 : ℝ) ≤ x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Sun's conjecture asserts that for every real $x\\ge 325$,\n$$\nS(x)>\\sqrt{x}.\n$$",
+      "id": "strict-square-root-lower-bound",
+      "lean_fragment": "    Real.sqrt x <\n      Finset.sum (Finset.Icc (1 : ℕ) (Nat.floor x))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-475434dbae0cbbebefe8cca3f2fa99c62a2ed41e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement formalizes this lower bound with an inclusive sum over positive integers and a square root taken at the real cutoff.",
+      "credit": "Zhi-Wei Sun stated this conjecture in On a Pair of Zeta Functions. The thirteenth preprint records numerical checks of the first part through ten to the eleventh power. His related theorem proves sublinear growth and derives the Riemann Hypothesis from the stated positivity assumption.",
+      "motivation": "Sun asked whether, at every real cutoff from three hundred and twenty-five onward, the excess of parity agreements over disagreements strictly exceeds the square root of that cutoff. The parity comparison uses the index and its number of prime factors counted with multiplicity.",
+      "statement": "For a positive integer $n$, let $\\Omega(n)$ count its prime factors with multiplicity, with $\\Omega(1)=0$. For a real cutoff $x$, define\n$$\nS(x)=\\sum_{1\\le n\\le x}(-1)^{n-\\Omega(n)}.\n$$\nSun's conjecture asserts that for every real $x\\ge 325$,\n$$\nS(x)>\\sqrt{x}.\n$$",
+      "title": "Sun’s conjectured square-root lower bound for the parity-weighted Liouville sum"
+    },
+    "zh": {
+      "contribution": "Lean 形式化给出这条严格下界，求和包含截至截点的所有正整数，平方根按实数截点取值。",
+      "credit": "孙智伟在《一对泽塔函数》中提出这项猜想。预印本第十三版报告第一部分的数值核查截至十的十一次方。他在相关定理中证明了次线性增长，并从所述正性假设推出黎曼假设。",
+      "motivation": "孙智伟问，从三百二十五起的每个实数截点，奇偶性相同的项数减去相异的项数是否严格超过该截点的平方根。每一项比较下标与按重数计的素因子个数的奇偶性。",
+      "statement": "对正整数 $n$，令 $\\Omega(n)$ 表示按重数计的素因子个数，并约定 $\\Omega(1)=0$。对实数截点 $x$，定义\n$$\nS(x)=\\sum_{1\\le n\\le x}(-1)^{n-\\Omega(n)}.\n$$\n孙智伟猜想，对每个实数 $x\\ge 325$，都有\n$$\nS(x)>\\sqrt{x}.\n$$",
+      "title": "孙智伟关于奇偶加权刘维尔和的平方根下界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-030916-E3CE-ParityWeightedLiouvilleSumExceedsSquareRoot",
+  "review_scope": {
+    "boundary_cases": "The lower endpoint is included, index one has factor count zero and each integer index enters the sum at its own cutoff.",
+    "correspondence": {
+      "conclusion": "The parity-weighted sum is strictly greater than the square root of the real cutoff.",
+      "correspondence": "Each natural index at most the real cutoff is at most its natural floor. The difference of the two sign exponents has the same parity as their sum.",
+      "definitions": "Sun’s uppercase Omega counts prime factors with multiplicity. Lean uses that count in the product of the two sign powers in the inclusive sum.",
+      "hypotheses": "Every real cutoff at least three hundred and twenty-five qualifies, including the endpoint.",
+      "reviewer": "site-review-uVoQJkPuZe9zDx4ZkjelGQSV6hcLUXfrFd9-VLOBmS0",
+      "scope": "The frozen proposition covers the lower-bound clause explicitly stated by Sun. The adjoining assertions about positivity, the upper bound and the reciprocal-weighted sum each have a separate source location.",
+      "source_statement": "Page seven of Sun’s thirteenth preprint states the lower bound separately in the sentence beginning Moreover in part one of Hypothesis One dot One."
+    },
+    "dependencies": "The definition draws on Mathlib’s real order, natural floor, inclusive interval, finite sum, prime-factor count and real square root.",
+    "domains": "The cutoff and square root are real. The indices and the multiplicity count of the prime factors are natural numbers.",
+    "nonvacuity": "The real domain contains three hundred and twenty-five and the finite sum includes all positive integers up to that endpoint.",
+    "preparer": "site-publication-475434dbae0cbbebefe8cca3f2fa99c62a2ed41e",
+    "reviewer": "site-review-uVoQJkPuZe9zDx4ZkjelGQSV6hcLUXfrFd9-VLOBmS0",
+    "source_sha256": "597de500fd9dde6447e0967fbc16ebaddc374a077befa1505e15b28a7f92a86c",
+    "target_digest": "2cdf1d96ba6bf45c082df683e7eb21ba092c2e1b7c60ba2c1a032ee4731f4016"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Page seven, Hypothesis One dot One, part one, the square-root lower bound in the sentence beginning “Moreover”. The sum is defined in the preceding display.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun posed the inequality and reported numerical checks of part one through ten to the eleventh power. His Theorem One dot Five proves sublinear growth and gives a conditional implication from positivity to the Riemann Hypothesis.",
+    "revision": "475434dbae0cbbebefe8cca3f2fa99c62a2ed41e",
+    "sha256": "597de500fd9dde6447e0967fbc16ebaddc374a077befa1505e15b28a7f92a86c"
+  },
+  "source_digest": "597de500fd9dde6447e0967fbc16ebaddc374a077befa1505e15b28a7f92a86c",
+  "sources": {
+    "README.md": {
+      "sha256": "597de500fd9dde6447e0967fbc16ebaddc374a077befa1505e15b28a7f92a86c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The square-root lower bound in the first part of Sun's Hypothesis One dot One. -/\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℝ, (325 : ℝ) ≤ x →\n    Real.sqrt x <\n      Finset.sum (Finset.Icc (1 : ℕ) (Nat.floor x))\n        (fun n => (-1 : ℝ) ^ n * (-1 : ℝ) ^ (ArithmeticFunction.cardFactors n))\n",
+    "state": "preparing",
+    "target_digest": "2cdf1d96ba6bf45c082df683e7eb21ba092c2e1b7c60ba2c1a032ee4731f4016"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "这条下界要求确定素因子个数与下标同奇偶的项数减去异奇偶的项数，在三百二十五起的每个实数截点是否都严格超过该截点的平方根。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower endpoint is included, index one has factor count zero and each integer index enters the sum at its own cutoff.",
+        "correspondence": {
+          "conclusion": "The parity-weighted sum is strictly greater than the square root of the real cutoff.",
+          "correspondence": "Each natural index at most the real cutoff is at most its natural floor. The difference of the two sign exponents has the same parity as their sum.",
+          "definitions": "Sun’s uppercase Omega counts prime factors with multiplicity. Lean uses that count in the product of the two sign powers in the inclusive sum.",
+          "hypotheses": "Every real cutoff at least three hundred and twenty-five qualifies, including the endpoint.",
+          "reviewer": "site-review-uVoQJkPuZe9zDx4ZkjelGQSV6hcLUXfrFd9-VLOBmS0",
+          "scope": "The frozen proposition covers the lower-bound clause explicitly stated by Sun. The adjoining assertions about positivity, the upper bound and the reciprocal-weighted sum each have a separate source location.",
+          "source_statement": "Page seven of Sun’s thirteenth preprint states the lower bound separately in the sentence beginning Moreover in part one of Hypothesis One dot One."
+        },
+        "dependencies": "The definition draws on Mathlib’s real order, natural floor, inclusive interval, finite sum, prime-factor count and real square root.",
+        "domains": "The cutoff and square root are real. The indices and the multiplicity count of the prime factors are natural numbers.",
+        "evidence": {
+          "audit_sha256": "0cd051e642795c32960d6d8bf4b1862cca9fb911773231553c17f5c931d767b7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a56ec286270ec64c4e4b7164a2fa60a5144fada3e59590a4022b58024a3dd386"
+        },
+        "nonvacuity": "The real domain contains three hundred and twenty-five and the finite sum includes all positive integers up to that endpoint.",
+        "preparer": "site-publication-475434dbae0cbbebefe8cca3f2fa99c62a2ed41e",
+        "reviewer": "site-review-uVoQJkPuZe9zDx4ZkjelGQSV6hcLUXfrFd9-VLOBmS0",
+        "source_sha256": "597de500fd9dde6447e0967fbc16ebaddc374a077befa1505e15b28a7f92a86c",
+        "target_digest": "2cdf1d96ba6bf45c082df683e7eb21ba092c2e1b7c60ba2c1a032ee4731f4016"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "475434dbae0cbbebefe8cca3f2fa99c62a2ed41e",
         "sha256": "597de500fd9dde6447e0967fbc16ebaddc374a077befa1505e15b28a7f92a86c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2cdf1d96ba6bf45c082df683e7eb21ba092c2e1b7c60ba2c1a032ee4731f4016"
     }
   }
